@@ -14,7 +14,8 @@ return {
         -- Kind as a word rather than an icon, so no Nerd Font is needed.
         menu = { draw = { columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } } } },
       },
-      signature = { enabled = true },
+      -- Signature help only on Ctrl-k, never popping up on its own.
+      signature = { enabled = true, trigger = { enabled = false } },
       sources = { default = { 'lsp', 'path', 'buffer' } },
       fuzzy = { implementation = 'prefer_rust_with_warning' },
     },
