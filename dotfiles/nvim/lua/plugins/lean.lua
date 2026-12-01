@@ -2,6 +2,8 @@
 -- input (\to -> →) and Lean highlighting. The language server comes with each
 -- project's Lean toolchain (installed by elan), so Mason has nothing to add.
 -- Keys are under the local leader, \ (see cheatsheet.md).
+-- Indentation comes from config/lean_indent.lua, not lean.nvim (see
+-- after/indent/lean.lua).
 return {
   {
     'Julian/lean.nvim',

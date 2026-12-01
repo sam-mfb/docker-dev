@@ -105,6 +105,11 @@ leader), not Space.
 Go to definition, `K`, `grn`, `gra`, `]d` and completion work as for other
 languages. In the margin, a 🎉 marks a finished proof.
 
+Lean has no formatter. Lines are indented as you type in the usual Lean
+style: proofs 2 spaces in, arguments on their own lines 2 past their
+function. `gg=G` re-indents the whole file, `=` a selection. It never moves
+text between lines, so a `)` on a line of its own stays there.
+
 | Command | Use |
 | --- | --- |
 | `lake new myproj` | New project (`lake new myproj math` for one using Mathlib) |
