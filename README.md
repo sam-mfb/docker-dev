@@ -46,7 +46,7 @@ Run `install/install.sh --list` to see every step, which user it runs as, and wh
 How a run behaves:
 
 - **Already installed tools are skipped.** Each step first checks whether its tool is present at the version pinned in `install/versions.env`. If so, it does nothing. Dotfile steps compare the installed files with the repo's, so a rerun picks up dotfile edits.
-- **Every tool is pinned.** A pin is an exact version or `latest`. With `latest`, a present tool is left alone; use `--force` to upgrade it. A variable set in the environment overrides the file for one run, e.g. `CLAUDE_VERSION=2.1.0 install/install.sh --only claude`.
+- **Every tool is pinned.** A pin is an exact version or `latest`. With `latest`, most steps leave a present tool alone; use `--force` to upgrade it. A variable set in the environment overrides the file for one run, e.g. `CLAUDE_VERSION=2.1.0 install/install.sh --only claude`.
 - **Dependencies are added automatically.** Asking for `--only codex` also runs the `node` and `bubblewrap` steps (which skip if already done).
 - **Required and optional steps.** The base and terminal steps, and node, are required: if one fails the run stops. Other steps are optional: a failure is reported in the summary at the end and the run continues. `--strict` makes every failure stop the run. The Dockerfile builds with `--strict`.
 - **Root and user steps.** Run it as root, or as a user with passwordless sudo. Steps that install into a home directory run as the target user (`--user`, default: you).
@@ -58,6 +58,23 @@ Common uses inside the container:
 install/install.sh --check                  # what is installed, at what version
 install/install.sh --only ai --force        # upgrade the AI tools
 install/install.sh --only claude-meta --force   # same as ~/update-claude-meta.sh
+```
+
+### OpenCode
+
+Run `install/install.sh --only opencode --strict` inside an existing container to update
+OpenCode and configure local inference. With `OPENCODE_VERSION=latest`, the step checks
+OpenCode's release service each time it runs. Docker can reuse a cached install layer.
+
+The [vLLM provider settings](https://github.com/sam-mfb/nvidia-linux-inference/blob/HEAD/VLLM.md)
+go in `~/.config/opencode/opencode.json`. The installer refreshes the two provider
+definitions and keeps other settings, including an existing model choice. New installs
+use `nvidia6000/qwen3.8-27b`. Select `nvidia4090x2/gemma4-26b` via `/models`.
+Both hosts require Tailscale access and use no API key.
+
+```bash
+curl -fsS http://nvidia6000:8000/v1/models
+opencode run -m 'nvidia6000/qwen3.8-27b#fast' 'Say hello'
 ```
 
 ### Neovim

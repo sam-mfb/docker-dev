@@ -1,0 +1,34 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "nvidia6000": {
+      "name": "nvidia6000 (vLLM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://nvidia6000:8000/v1" },
+      "models": {
+        "qwen3.8-27b": {
+          "name": "Qwen3.8 27B",
+          "limit": { "context": 262144, "output": 32768 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "variants": [
+            { "id": "fast", "body": { "chat_template_kwargs": { "enable_thinking": false } } },
+            { "id": "low", "body": { "chat_template_kwargs": { "reasoning_effort": "low" } } },
+            { "id": "medium", "body": { "chat_template_kwargs": { "reasoning_effort": "medium" } } }
+          ]
+        }
+      }
+    },
+    "nvidia4090x2": {
+      "name": "nvidia4090x2 (vLLM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://nvidia4090x2:8000/v1" },
+      "models": {
+        "gemma4-26b": {
+          "name": "Gemma 4 26B-A4B",
+          "limit": { "context": 32768, "output": 8192 }
+        }
+      }
+    }
+  },
+  "model": "nvidia6000/qwen3.8-27b"
+}
